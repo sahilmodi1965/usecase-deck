@@ -1,0 +1,6 @@
+views/*
+!views/_template/
+exports/
+decks/
+__pycache__/
+.DS_Store

@@ -1,0 +1,39 @@
+{
+ "_how": "Copy this folder to views/<slug>/, replace every <...>, then: python3 tools/deck.py <slug>. Benchmark to match: views/sales-os + exports/sales-os-usecases.pdf. Rules: arch-lens CLAUDE.md, v7.",
+ "title": "<Owner>'s <System name>",
+ "subtitle": "How one AI assistant helps <owner> <get the outcome>, with <owner> approving every send.",
+ "asker": "<OWNER> ASKS",
+ "cover": {
+  "eyebrow": "HOW <OWNER>'S <WORK> GETS DONE",
+  "lead": "<One sentence: what the system does end to end, and who stays in charge.>",
+  "how": [["<Owner> asks", "In plain words, by voice or text, the way you would brief a chief of staff."],
+          ["Claude does the work", "Reads the full history, follows <owner>'s playbooks and hands each job to the right agent."],
+          ["<Owner> checks and sends", "Everything waits as a draft. Nothing goes out without their yes."]],
+  "numbers": [["<n>", "<playbooks, written down once>"], ["<n>", "agents, each with one job"],
+              ["<n>", "safety checks before any work starts"], ["<n>", "lessons learned from <owner>'s own edits"]],
+  "inside": "Next: the whole system on one page, then <n> real tasks, one per page, each with what it changed.",
+  "footnote": "Client names in this deck are changed."
+ },
+ "steps": [
+  {"title": "Where the data lives", "intro": "Every place Claude reads from and writes to:", "tone": "sand",
+   "items": [{"group": "<Conversations>", "items": [{"icon": "M", "color": "#d93025", "text": "Gmail", "say": "<one plain sentence>"}]}]},
+  {"title": "<Owner>'s playbooks", "intro": "Written once, followed by every task:", "tone": "blue",
+   "items": [{"group": "<Win the meeting>", "items": [{"text": "<A playbook, five words>", "say": "<one plain sentence>"}]}]},
+  {"title": "<Owner>'s agents", "intro": "<n> agents, each with one job:", "tone": "lilac",
+   "items": [{"group": "<Find and size>", "items": [{"bold": "<Agent>", "text": "<its job in three words>", "say": "<one plain sentence>"}]}]},
+  {"title": "Safety checks", "intro": "Nothing passes without them:", "tone": "dark",
+   "items": [{"group": "<Every email>", "items": [{"text": "<A check, five words>", "say": "<one plain sentence>"}]}]},
+  {"title": "<Owner> approves and sends", "intro": "Everything waits as a draft:", "tone": "green",
+   "items": [{"group": "<Ready for owner>", "items": [{"text": "<What lands>", "say": "<one plain sentence>"}]}]}
+ ],
+ "learn": {"title": "It learns", "note": "<n> lessons from <owner>'s edits, each logged and turned into a rule the same day. A sample:",
+  "groups": [{"name": "<Voice & tone>", "items": ["<lesson>", "<lesson>", "<lesson>", "<lesson>", "<lesson>"]}]},
+ "result": "<the business outcome in one line>",
+ "use_cases": [
+  {"ask": "<A real task, as the owner said it, one line, made-up client names>",
+   "lit": [["Gmail"], ["<A playbook, five words>"], ["<Agent>"], ["<A check, five words>"], ["<What lands>"]],
+   "learned": ["<lesson it used>", "<lesson it used>"],
+   "lands": "<What came back, in one plain sentence.>",
+   "time": "<A real measure: Same day, Minutes, Call to yes in one day>"}
+ ]
+}
