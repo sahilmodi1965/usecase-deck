@@ -8,10 +8,10 @@ task at a time. How to use it: [SKILL.md](SKILL.md).
 Clone it where your assistant looks for skills:
 
     # Codex
-    git clone https://github.com/Stratos-Technologies-fzco/usecase-deck ~/.codex/skills/usecase-deck
+    git clone https://github.com/sahilmodi1965/usecase-deck ~/.codex/skills/usecase-deck
 
     # Claude Code
-    git clone https://github.com/Stratos-Technologies-fzco/usecase-deck ~/.claude/skills/usecase-deck
+    git clone https://github.com/sahilmodi1965/usecase-deck ~/.claude/skills/usecase-deck
 
     python3 -m pip install pillow pypdf
 
@@ -23,4 +23,4 @@ Then, in any project, ask your assistant: "make a use-case deck for this system"
 
 ## Licence
 
-Private to Stratos Technologies FZCO, licensed to invited users for their own systems. See [LICENSE](LICENSE).
+Owned by Stratos Technologies FZCO, licensed to invited users for their own systems. See [LICENSE](LICENSE).
