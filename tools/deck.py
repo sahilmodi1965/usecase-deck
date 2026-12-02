@@ -186,27 +186,32 @@ def main():
     for tool in ("steps.py", "usecases.py"):  # the 1440 views and PNGs for Slack stay current too
         subprocess.run([sys.executable, str(ROOT / "tools" / tool), slug], check=True, stdout=subprocess.DEVNULL)
     spec = json.loads((d / "steps.json").read_text())
-    wide = dict(spec, _width=SLIDE[0])
+    steps.THEME = spec.get("theme")  # optional palette, e.g. "theme": {"accent": "#2f8c8b", ...}; house colours otherwise
+    # A small system (few items per step) leaves a white band under a 1920 layout; "deck_width" lays it out narrower,
+    # with the same presentation type, so the slide scales it up and fills (first use: views/vivek-websites).
+    DW = int(spec.get("deck_width", SLIDE[0]))
+    wide = dict(spec, _width=DW, _slide=True)
     work = d / ".deck"; work.mkdir(exist_ok=True)
     parts, cut = [], []
-    def shot(tag, html_text, **kw):
+    def shot(tag, html_text, width=SLIDE[0], **kw):
         h, p = work / f"{tag}.html", work / f"{tag}.png"
-        h.write_text(html_text); steps.shoot(h, p, width=SLIDE[0], **kw)
+        h.write_text(html_text); steps.shoot(h, p, width=width, **kw)
         cut.extend(overflow(h))
         slide_pdf(p, work / f"{tag}.pdf"); parts.append(work / f"{tag}.pdf")
         return p
     shot("0-cover", cover(spec, SLIDE[1] - 56))  # shoot() keeps a 56px margin below the content
-    shot("1-overview", steps.build(wide), margin=8)
+    shot("1-overview", steps.build(wide), width=DW, margin=8)
     for n, s in enumerate(spec["steps"] if FULL else [], 1):
         shot(f"2-step-{n}", step_page(spec, n, s))
     U = spec.get("use_cases", [])
     if U:
-        wide = dict(spec, _width=UC_W)
+        UW = int(spec.get("deck_width", UC_W))
+        wide = dict(spec, _width=UW, _slide=True)
         Hu = usecases.height(wide, d)
         for i, uc in enumerate(U):
             h, p = work / f"3-uc-{i + 1:02}.html", work / f"3-uc-{i + 1:02}.png"
             h.write_text(usecases.build(dict(wide, use_cases=[uc]), Hu).replace("USE CASE 1 ·", f"USE CASE {i + 1} ·"))
-            subprocess.run([steps.CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--window-size={UC_W},{Hu}",
+            subprocess.run([steps.CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--window-size={UW},{Hu}",
                             "--force-device-scale-factor=2", "--virtual-time-budget=4000", f"--screenshot={p}", h.as_uri()],
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             slide_pdf(p, work / f"3-uc-{i + 1:02}.pdf"); parts.append(work / f"3-uc-{i + 1:02}.pdf")

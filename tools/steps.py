@@ -58,9 +58,26 @@ def item(i):
         return f"<li>{e(i['text'])}</li>"
     return f'<li><b>{e(i["bold"])}</b> · {e(i["text"])}</li>'
 
+THEME = None  # optional per-deck colours from steps.json "theme" (set by tools/deck.py); None = the house palette
+HOUSE = {"accent": "#0f9f86", "tint": "#f2fbf9", "tint2": "#e6fbf6", "dark": "#26262b", "green_bg": "#eff5f0", "green_bd": "#2f6b3a"}
+
+
+def themed(text, theme=None):
+    """Swap the house colours for a client or partner palette (e.g. a partner-led deck in the partner's colours)."""
+    theme = theme or THEME
+    if not theme:
+        return text
+    for k, v in HOUSE.items():
+        if theme.get(k):
+            text = text.replace(v, theme[k])
+    return text
+
+
 def shoot(page, png, width=1440, min_height=0, margin=28):
     """Screenshot a page at 2x and trim the empty space below the content, so no view needs a hand-tuned height."""
     from PIL import Image, ImageChops
+    if THEME:
+        pathlib.Path(page).write_text(themed(pathlib.Path(page).read_text()))
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--window-size={width},3200",
                     "--force-device-scale-factor=2", "--virtual-time-budget=4000", f"--screenshot={png}", pathlib.Path(page).as_uri()],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -170,7 +187,7 @@ def build(spec):
  .lh {{ font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#2f6b3a; margin-bottom:2px; }}
  .lg li {{ font-size:13.5px; }}
  .result {{ margin-top:12px; font-size:16px; text-align:center; }}
- {SLIDE_CSS if spec.get("_width", 1440) >= 1800 else ""}
+ {SLIDE_CSS if spec.get("_slide") or spec.get("_width", 1440) >= 1800 else ""}
  @page {{ size:A4 landscape; margin:7mm; }}
  @media print {{ body {{ -webkit-print-color-adjust:exact; print-color-adjust:exact; zoom:.72; }} }}
  @media screen and (max-width:900px) {{ .flow, .lg {{ grid-template-columns:1fr !important; }} .col::after {{ display:none; }} }}

@@ -145,7 +145,7 @@ def build(spec, H=None):
  .chip {{ font-size:13px; background:#eff5f0; border:1.2px solid #cfe0d2; color:#1f4d2a; border-radius:999px; padding:4px 12px; }}
  .foot {{ position:absolute; left:36px; bottom:18px; font-size:12px; color:#8e8e94; }}
  .arrows {{ position:absolute; left:0; top:0; pointer-events:none; overflow:visible; }}
- {SLIDE_CSS if W >= 1800 else ""}
+ {SLIDE_CSS if spec.get("_slide") or W >= 1800 else ""}
  @page {{ size:{W}px {H}px; margin:0; }}
  @media print {{ body {{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }} }}
 </style></head><body>{pages}{JS}</body></html>'''
